@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ulises · Stewart 8.ª edición</title>
+<meta name="description" content="Espacio personal de cálculo diferencial. Explora funciones, practica con ejercicios guiados y registra tus ideas.">
+<style>*{box-sizing:border-box} :root{--ink:#1c2036;--lite:#62687e;--bg:#f7f8fc;--line:#e3e5ef;--v:#6444df;--soft:#efecff;--orange:#e88430;--green:#087966}
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .14s,color .14s,box-shadow .14s;font-weight:550;font-size:14px}button:hover{color:var(--v)}button:disabled{opacity:.55;cursor:default}svg{vertical-align:middle;flex-shrink:0}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ae9eff;outline-offset:2px}
+.wrap{max-width:1300px;width:90%;margin:auto}header{background:white;border-bottom:1px solid var(--line)}.top,.row,.between,.title,.cardtitle,.topic,.answer,.inline{display:flex;align-items:center;gap:12px}.top,.between,.title,.cardtitle{justify-content:space-between}.top{height:76px}.logo{font: bold 29px Georgia,serif;letter-spacing:-1.45px;gap:9px}.logo img{width:39px}nav{display:flex;gap:clamp(10px,2.25vw,38px);height:100%;margin-right:5%}nav button{color:#63687a;font-size:15px;padding:0 3px;position:relative;gap:8px}nav .on{color:var(--v)}nav .on:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--v);border-radius:2px}
+#profile{height:39px;width:39px;border-radius:50%;color:#5741bc;background:#eae6ff;font-weight:650}#profile:hover{box-shadow:0 0 0 4px #f5f2ff}
+main{padding-bottom:60px}.title{margin:32px 0 25px;flex-wrap:wrap}.title p{margin:4px 0 0;color:var(--lite);font-size:16px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,2.6vw,38px);letter-spacing:-1.5px;line-height:1.2;font-weight:680}h2{font-size:21px;line-height:1.3;letter-spacing:-.65px;font-weight:650}h3{font-size:17px;letter-spacing:-.3px}p{line-height:1.6}small,.muted,.date{color:var(--lite);font-size:14px}.date{gap:9px;font-size:15px}.purple,.link{color:var(--v)}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(339px,1fr);gap:24px;align-items:stretch}.col{display:flex;flex-direction:column;gap:22px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);box-shadow:0 3px 9px #1d234005,0 1px 2px #1d234004;border-radius:20px;padding:24px;min-width:0}.cardtitle{margin-bottom:19px}.cardtitle h2,.cardtitle h3{display:flex;align-items:center;gap:10px}.cardtitle h2>svg,.cardtitle h3>svg{color:var(--v)}.ico,.btn,.primary,.white{border-radius:10px;padding:10px 16px;border:1px solid var(--line);background:white}.ico{width:36px;height:36px;padding:0}.ico:hover,.btn:hover,.tile:hover{background:#f7f6ff;border-color:#c5bafa}.primary{background:var(--v);color:white;border-color:var(--v)}.primary:hover{background:#5334c6;color:white}.white{color:#5134ca;border:none;padding:11px 19px}.white:hover{background:#f3f0ff;color:#382197}
+.hero{position:relative;isolation:isolate;overflow:hidden;color:white;background:linear-gradient(117deg,#5231c9,#7353ef 62%,#8669f9);padding:26px;border-radius:20px;min-height:214px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.hero svg.mesh{position:absolute;inset:0 0 0 auto;height:100%;width:100%;z-index:-1;pointer-events:none}.hero .badge{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:550;color:white}.hero h2{margin:17px 0 3px;font-size:clamp(23px,1.95vw,29px);letter-spacing:-1px}.hero p{font-size:14px;color:#f2ecff;margin-bottom:21px}.route{flex:1;display:flex;flex-direction:column}.route .cardtitle{margin-bottom:9px}.topic{width:100%;text-align:left;padding:13px 0;justify-content:start;flex:1}.topic+.topic{border-top:1px solid #f0f0f6}.symbol{display:grid;place-items:center;background:var(--soft);color:var(--v);width:42px;height:42px;flex:none;border-radius:12px;font:italic 21px Georgia,serif;letter-spacing:-.6px}.s1{background:#e3f6f1;color:#087e73}.s2{background:#fff0db;color:#b86421}.s3{background:#e8efff;color:#3364cc}.topic strong{font-size:15px;font-weight:600}.topic small,.tile small{display:block;font-weight:400;font-size:13px;margin-top:3px}.fill{flex:1;min-width:0}.ring{height:25px;width:25px;border:3px solid #ebedf5;border-radius:50%;flex:none}.done{color:var(--green)}
+.graph{display:flex;flex-direction:column;padding:22px 24px 20px}.graph .cardtitle{margin-bottom:16px}.inputbar{display:flex;align-items:center;background:#fafaff;border:1px solid #dedfec;border-radius:11px;padding:9px 12px;gap:9px;font:italic 21px Cambria,Georgia,serif}.inputbar:focus-within{border-color:var(--v)}.inputbar input{width:40px;flex:1;background:none;border:none;outline:0;letter-spacing:.3px;padding:2px 0}.swatch{width:11px;height:11px;border-radius:100%;background:var(--v)}.inputbar button{font:500 14px "Segoe UI",sans-serif;color:var(--v)}.inputbar+.inputbar{margin-top:7px}.plot{position:relative;min-height:300px;flex:1;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 0;background:white}.plot canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair}.zooms{position:absolute;right:12px;top:12px;display:grid;background:white;border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 6px #1820510b}.zooms button{width:33px;height:34px}.zooms button+button{border-top:1px solid var(--line)}.controls{display:flex;flex-wrap:wrap;gap:10px 22px;padding:16px 0;border-bottom:1px solid var(--line)}.switch{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;cursor:pointer}.switch input{appearance:none;width:32px;height:19px;border-radius:20px;background:#d9dce7;margin:0;cursor:pointer;position:relative}.switch input:checked{background:var(--c,var(--v))}.switch input:before{content:"";position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:white;transition:transform .16s}.switch input:checked:before{transform:translateX(13px)}
+.slide{display:flex;align-items:center;gap:15px;padding-top:16px;font-size:14px}.slide input[type=range]{min-width:60px;width:100%;flex:1;accent-color:var(--v);cursor:pointer}.slide input[type=number]{font:italic 17px Cambria,Georgia;width:72px;padding:5px;border:1px solid var(--line);border-radius:8px;text-align:center}.slide b{font:italic 18px Cambria,Georgia}.slope{padding:6px 11px;border-radius:9px;background:#fff4e8;color:#9b4c0a;white-space:nowrap;font-weight:550}.big .plot{min-height:50vh}.big .graph{min-height:76vh}
+.section{margin:28px 0 16px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tile{display:flex;text-align:left;justify-content:flex-start;gap:15px;padding:20px;border-radius:16px}.tile strong{font-size:16px;font-weight:600}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.stack{display:grid;gap:16px}.grid2 .topic{padding:0}.study{max-width:850px;margin:0 auto}.study .card{padding:clamp(20px,3vw,38px)}.study h2{margin-bottom:12px}.study h3{margin:18px 0 6px}.formula{padding:20px;background:#f6f5ff;color:#3d307e;border-radius:13px;font:22px/1.55 Cambria,Georgia,serif;text-align:center;overflow-wrap:anywhere;margin:16px 0}
+.inline,.between{flex-wrap:wrap}.field,textarea,select{border:1px solid #d8dbe8;border-radius:10px;padding:11px 13px;background:white;min-width:0;max-width:100%}select{appearance:none;padding-right:38px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%2364687a' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat}textarea{width:100%;resize:vertical;min-height:135px}.pad{width:100%;display:block;aspect-ratio:2/1;background-color:#fff;background-image:radial-gradient(#ccd2eb 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--line);border-radius:14px;touch-action:none;cursor:crosshair}
+details{padding:14px 0}summary{cursor:pointer;font-weight:550;color:var(--v)}details p{margin-top:12px}.bar{height:6px;border-radius:6px;overflow:hidden;background:#edecf7}.bar div{background:var(--v);height:100%}.result{padding:16px;border-radius:12px;background:#eaf8f6;color:#09594e}.bad{background:#fff3e5;color:#91400d}.error{font-size:14px;color:#a03520}.error:not(:empty){padding-top:9px}.option{justify-content:start;text-align:left;font-size:16px;font-weight:400}.stat{font-size:30px;letter-spacing:-1px;font-weight:650;display:block}.answer{flex-wrap:wrap}.answer input{flex:1;width:150px}.spacer{margin-top:16px}.note{white-space:pre-wrap;overflow-wrap:anywhere}.notes img{width:100%;border-radius:12px;border:1px solid var(--line)}dialog{color:var(--ink);border:none;border-radius:20px;padding:25px;width:min(480px,92vw);box-shadow:0 10px 60px #15133933}dialog::backdrop{background:#1b173c59;backdrop-filter:blur(3px)}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;border-radius:10px;color:white;background:#242441;padding:12px 18px;min-width:min(90%,250px);text-align:center;font-size:14px;pointer-events:none}#toast:empty{display:none}
+@media(max-width:1060px){.wrap{width:94%}.dashboard{gap:16px;grid-template-columns:minmax(0,1.5fr) minmax(325px,1fr)}.card,.hero{padding:18px}.slide{gap:8px}.tiles{gap:12px}nav{gap:14px;margin:0}.tile{gap:10px}.controls{gap:12px}.date{font-size:14px}}
+@media(max-width:890px){.dashboard{grid-template-columns:1fr}.dashboard>.col{display:grid;grid-template-columns:1fr 1.2fr;gap:15px}.plot{min-height:360px}.tiles{grid-template-columns:1fr}.hero h2{font-size:25px}.top{height:auto;flex-wrap:wrap;padding:12px 0 0;gap:6px}.logo{font-size:25px}.logo img{width:33px}nav{order:3;width:100%;justify-content:space-around;height:49px}.title{margin:22px 0}.date{display:none}}
+@media(max-width:650px){.wrap{width:92%}.title p{font-size:14px}.title{margin:20px 0 18px}.dashboard>.col,.grid2{display:flex;flex-direction:column}.dashboard{display:flex;flex-direction:column}.graph{padding:15px}.plot{min-height:290px;margin-top:10px}.controls{gap:8px 14px;padding:13px 0}.switch{font-size:13px;gap:5px}.slide{flex-wrap:wrap;padding-top:12px}.slope{font-size:13px}.slide input[type=number]{width:62px}.big .plot{min-height:48vh}nav{height:56px;gap:0;justify-content:space-between}nav button{font-size:12px;flex-direction:column;gap:3px;padding:0 1px}h2{font-size:19px}.hero{min-height:196px;padding:22px}.inputbar{font-size:19px;gap:5px}.graph .cardtitle{margin-bottom:12px}.cardtitle{gap:7px}.cardtitle h2{gap:6px}.inline{gap:9px}.title .btn,.title .primary{padding:8px 12px}.col{gap:14px}.study .card{padding:17px}.stack{gap:13px}.topic strong{font-size:14px}.slide input[type=range]{margin:0}.btn,.primary{padding:10px 12px}}
+
+.bookLead{border-radius:16px;padding:18px 22px;background:#fff;border:1px solid var(--line);margin:0 0 20px}.chapter summary{font-size:18px}.chapter .symbol{font:600 15px 'Segoe UI',sans-serif}.chapter[open] summary{margin-bottom:15px}.chapter{padding:20px}#page select{max-width:100%}.stack{grid-template-columns:minmax(0,1fr)}.study .stack h2{margin:0}.bookLead .row{flex:1;min-width:min(260px,100%)}@media(max-width:650px){.bookLead{padding:14px}.bookLead .inline{width:100%;justify-content:space-between}.chapter .topic{gap:8px}.chapter{padding:14px}.chapter .topic strong{font-size:14px}.chapter .topic>span:last-child{font-size:12px}}
+.cloudLink{color:var(--v);font-size:14px;font-weight:600;white-space:nowrap}.cloudLink:hover{text-decoration:underline}.top nav{margin-right:0}.account{flex-shrink:0}@media(max-width:990px){.top{height:auto;flex-wrap:wrap;padding:12px 0 0;gap:6px}.top nav{order:3;width:100%;justify-content:space-around;height:49px}}@media(max-width:390px){.logo{font-size:22px}.account{gap:6px}.cloudLink{font-size:13px}} </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0MiI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggc3Ryb2tlPSIjOTg3YmZmIiBkPSJNMyAzMVExNi0xMiAyNCAyMlQ0MSAxMSIvPjxwYXRoIHN0cm9rZT0iIzYwM2JlMyIgZD0iTTMgMzFDMTAgNDMgMTcgMiAyMyAxMVMyOSA0NyA0MSAxMSIvPjwvZz48L3N2Zz4K">
+<meta name="robots" content="noindex,nofollow"></head><body>
+<header><div class="wrap top"><button class="logo" onclick="go('inicio')"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0MiI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggc3Ryb2tlPSIjOTg3YmZmIiBkPSJNMyAzMVExNi0xMiAyNCAyMlQ0MSAxMSIvPjxwYXRoIHN0cm9rZT0iIzYwM2JlMyIgZD0iTTMgMzFDMTAgNDMgMTcgMiAyMyAxMVMyOSA0NyA0MSAxMSIvPjwvZz48L3N2Zz4K" alt="">Ulises</button><nav></nav><div class="row account"><button class="cloudLink" onclick="openCloud()">Mi cuenta ↗</button><button id="profile" onclick="settings()" aria-label="Ajustes y copias de seguridad" title="Ajustes y copias de seguridad">U</button></div></div></header>
+<main class="wrap" id="page"></main>
+<dialog id="pop"></dialog><div id="toast" role="status"></div>
+<script>const units=[
+['Álgebra y trigonometría','√x','Factorización, fracciones y radianes','Repaso de álgebra y trigonometría','Antes de cancelar, factoriza. Dos expresiones pueden coincidir donde ambas están definidas y aun así tener dominios distintos.','(x² − 9)/(x − 3) = x + 3,  si x ≠ 3','Escribe x² − 9 como (x − 3)(x + 3). Al dividir se obtiene x + 3, pero la fracción original sigue sin estar definida en 3. En trigonometría usa radianes. Media vuelta equivale a π y sen(π/2) = 1.','¿Por qué cancelar un factor no elimina la restricción original?','Porque la división por el factor solo es válida cuando este es distinto de cero.','(x^2-9)/(x-3)',0],
+['Funciones y modelos','ƒ(x)','Dominio, composición e inversas','Funciones y modelos','El dominio se determina antes de operar. Para componer dos funciones, el resultado de la primera tiene que pertenecer al dominio de la segunda.','f(x) = √x   ·   g(x) = x − 2','En f(g(x)) = √(x − 2) se exige x ≥ 2. En cambio g(f(x)) = √x − 2 exige x ≥ 0. Las dos expresiones tampoco dan el mismo valor en x = 6.','¿Puede x² tener inversa en todos los reales?','No, porque 2 y −2 tienen la misma imagen. Al restringir el dominio a x ≥ 0, la inversa sobre las imágenes es la raíz cuadrada.','sqrt(x-2)',3],
+['Límites y continuidad','lim','Límites laterales y discontinuidades','Límites y derivadas','Un límite describe lo que ocurre cerca de un punto. Para que exista un límite bilateral finito deben coincidir las aproximaciones por la izquierda y por la derecha.','limₓ→₂ (x² − 4)/(x − 2) = 4','Para x ≠ 2 la fracción coincide con x + 2. Ambos límites laterales valen 4. Para hacer continua la función, define su valor en 2 como 4. Una gráfica por muestreo puede ocultar este hueco.','¿Qué sucede con |x|/x al acercarte a cero?','Por la izquierda vale −1 y por la derecha vale 1. El límite bilateral no existe.','abs(x)/x',0],
+['La derivada','ƒ′','Definición y recta tangente','La derivada como función','La pendiente entre dos puntos mide el cambio promedio. Si uno se acerca al otro y las pendientes convergen a un valor finito, ese límite es la derivada.','f′(a) = limₕ→₀ [f(a+h) − f(a)] / h','Para f(x) = x², el cociente se reduce a (2ah + h²)/h = 2a + h cuando h ≠ 0. Al tomar el límite queda 2a. En a = 2 la tangente es y = 4 + 4(x − 2).','¿Por qué |x| es continua pero no derivable en cero?','Ambas ramas llegan a cero. Sus pendientes laterales son −1 y 1, así que no hay una única derivada.','x^2',1],
+['Reglas de derivación','d⁄dx','Producto, cadena y derivación implícita','Reglas de derivación','Identifica la operación exterior. En una composición se deriva la función exterior evaluada en la interior y se multiplica por la derivada interior. Para un producto, deriva cada factor por separado y suma los términos.','(uv)′ = u′v + uv′   ·   (f ∘ g)′ = (f′ ∘ g)g′','Si y = x·sen(x²), la primera contribución es sen(x²). La segunda es x·cos(x²)·2x. Juntas dan sen(x²) + 2x²cos(x²). Si x² + y² = 25, la cadena da 2x + 2yy′ = 0.','¿Qué factor suele olvidarse al derivar e^(3x)?','La derivada de 3x es 3, por lo tanto queda 3e^(3x).','x*sen(x^2)',1],
+['Aplicaciones de la derivada','Δy','Extremos, concavidad y aproximación','Aplicaciones de la derivación','Busca los puntos críticos y los extremos del intervalo. El signo de la primera derivada indica crecimiento o decrecimiento. El de la segunda describe la concavidad.','f(x) = x³ − 3x   ·   f′(x) = 3(x² − 1)','La derivada se anula en −1 y 1. Cambia de positiva a negativa en −1, un máximo local. En 1 cambia de negativa a positiva, un mínimo local. La segunda derivada es 6x y cambia de signo en cero.','¿Es suficiente que f′(a) = 0 para afirmar que hay un extremo?','No. En x³ la derivada en cero vale cero pero la función sigue creciendo.','x³ − 3x',1],
+['Cálculo en economía','C′','Costo marginal, beneficio y elasticidad','Optimización y tasas de cambio','Para el modelo continuo, el costo marginal aproxima el costo adicional de una unidad. Si el precio depende de la cantidad, el ingreso es precio por cantidad. Maximiza el beneficio dentro de las restricciones.','B(q) = q·p(q) − C(q)','Con p(q) = 12 − q y C(q) = 4q + 1, el beneficio es −q² + 8q − 1. Si 0 ≤ q ≤ 12, se maximiza en q = 4, pues B′(4) = 0 y B″ = −2. En la gráfica, x representa la cantidad.','¿Cómo se calcula la elasticidad de la demanda en valor absoluto?','Para cantidad Q(p) positiva, usa |p·Q′(p)/Q(p)|. Mide el cambio porcentual aproximado en la cantidad ante un aumento de 1 % en el precio.','-x^2+8x-1',4],
+['Demostraciones','∀','Épsilon, delta y teorema del valor medio','Definición precisa del límite y teorema del valor medio','Para probar que el límite es L, dado cualquier ε positivo, encuentra un δ positivo que garantice |f(x) − L| < ε siempre que 0 < |x − a| < δ.','f(x) = 3x + 1   ·   a = 2   ·   L = 7','Dado ε > 0, elige δ = ε/3. Si 0 < |x − 2| < δ, entonces |3x + 1 − 7| = 3|x − 2| < 3δ = ε. Así queda probado el límite.','¿Cómo se demuestra que una función derivable en a es continua en a?','Para x ≠ a, escribe f(x) − f(a) como el producto de (x − a) por el cociente incremental. Sus límites son 0 y f′(a), que es finito. Por ello f(x) tiende a f(a).','3x+1',0]
+];
+const rand=(n=5)=>Math.floor(Math.random()*n);
+function question(u,k){
+ let n=rand()+2,a=rand(4)+1,b=rand(3)+2;
+ let title,hint,why,res,choices;
+ function q(t,r,h,w,...o){title=t;res=r;hint=h;why=w;if(o.length){choices=[r,...o];for(let i=choices.length-1;i>0;i--){let j=rand(i+1);[choices[i],choices[j]]=[choices[j],choices[i]]}}}
+ switch(u*4+k){
+ case 0:q('Calcula ('+n+'² − 1) / ('+n+' − 1).',n+1,'Factoriza la diferencia de cuadrados.','El numerador es ('+n+' − 1)('+n+' + 1). Se cancela el primer factor y queda '+(n+1)+'.');break;
+ case 1:q('Resuelve '+n+'(x − '+a+') = '+n*b+'. ¿Cuánto vale x?',b+a,'Divide primero ambos lados por '+n+'.','Queda x − '+a+' = '+b+'. Suma '+a+' a ambos lados.');break;
+ case 2:q('Calcula sen(π/2) + '+a+' cos(π).',1-a,'Ubica ambos ángulos en la circunferencia unitaria.','sen(π/2) = 1 y cos(π) = −1. El resultado es 1 − '+a+'.');break;
+ case 3:q('Calcula 1/'+n+' + 1/'+(n+1)+'.',(2*n+1)/(n*(n+1)),'Multiplica los denominadores para obtener uno común.','La suma es ('+(n+1)+' + '+n+') / '+n*(n+1)+' = '+(2*n+1)+'/'+(n*(n+1))+'.');break;
+ case 4:q('Si f(x) = '+n+'x + 1 y g(x) = x², calcula f(g('+a+')).',n*a*a+1,'Evalúa primero g.','g('+a+') = '+a*a+'. Sustituye este resultado en f para obtener '+(n*a*a+1)+'.');break;
+ case 5:q('¿Cuál es el menor x del dominio de √('+b+'x − '+n*b+')?',n,'Exige que el radicando sea no negativo.','La desigualdad '+b+'x ≥ '+n*b+' equivale a x ≥ '+n+'.');break;
+ case 6:q('Si f(x) = '+b+'x − '+a+', calcula f⁻¹('+(b*n-a)+').',n,'Iguala f(x) al valor dado y despeja x.','Suma '+a+' y divide por '+b+'. El argumento original era '+n+'.');break;
+ case 7:q('¿Cuál es el dominio de ln(x − '+n+')?','x > '+n,'El argumento de ln debe ser positivo.','La desigualdad es estricta porque ln(0) no está definido.','x ≥ '+n,'x ≠ '+n,'Todos los reales');break;
+ case 8:q('Calcula el límite de (x² − '+n*n+')/(x − '+n+') cuando x tiende a '+n+'.',2*n,'Factoriza antes de sustituir.','En un entorno perforado la función coincide con x + '+n+'. El límite es '+2*n+'.');break;
+ case 9:q('Para x < '+a+', f(x) = '+n+'x. Para x ≥ '+a+', f(x) = x + c. ¿Qué c garantiza continuidad?',a*(n-1),'Iguala los límites laterales.','Se requiere '+a*n+' = '+a+' + c, de modo que c = '+a*(n-1)+'.');break;
+ case 10:q('Calcula el límite de (√(x + '+n*n+') − '+n+')/x cuando x tiende a cero.',1/(2*n),'Multiplica por el conjugado de la diferencia.','Se obtiene 1/(√(x + '+n*n+') + '+n+'). El límite es 1/'+2*n+'.');break;
+ case 11:q('Si los límites laterales en a son '+a+' y '+(a+n)+', ¿qué valor de f(a) da continuidad?','Ninguno','¿Coinciden los dos límites?','Cambiar un valor puntual no modifica los límites laterales.',String(a),String(a+n),'Su promedio');break;
+ case 12:q('Para f(x) = x² + '+n+'x, calcula f′('+a+') por definición.',2*a+n,'Expande f(a+h), resta f(a) y divide por h.','El cociente queda 2a + h + '+n+'. Al hacer tender h a cero y usar a = '+a+' resulta '+(2*a+n)+'.');break;
+ case 13:q('La tangente en x = '+a+' pasa por ('+a+', '+n+') y tiene pendiente '+b+'. ¿Cuál es su ordenada al origen?',n-a*b,'Escribe y − y₀ = m(x − x₀) y fija x = 0.','El intercepto es '+n+' − '+b+'·'+a+' = '+(n-a*b)+'.');break;
+ case 14:q('¿Cuál es la pendiente media de f(x) = x² en ['+a+', '+(a+n)+']?',2*a+n,'Usa el cambio en y dividido por el cambio en x.','La diferencia de cuadrados se factoriza. Al cancelar queda la suma de los extremos.');break;
+ case 15:q('¿Existe la derivada de |x − '+n+'| en x = '+n+'?','No existe','Compara las pendientes a cada lado.','La derivada izquierda vale −1 y la derecha vale 1.','Sí, vale 0','Sí, vale 1','Sí, vale −1');break;
+ case 16:q('Si f(x) = ('+n+'x + '+a+')³, calcula f′(0).',3*n*a*a,'Usa la regla de la cadena.','f′(x) = 3·'+n+'·('+n+'x + '+a+')². En cero queda '+3*n*a*a+'.');break;
+ case 17:q('Si y = x²·ln(x), calcula y′(1).',1,'Aplica la regla del producto.','y′ = 2x·ln(x) + x. Como ln(1) = 0, resulta 1.');break;
+ case 18:q('En x² + y² = '+(a*a+n*n)+', halla dy/dx en ('+a+', '+n+').',-a/n,'Recuerda el factor y′ al derivar y².','De 2x + 2yy′ = 0 se obtiene y′ = −x/y = −'+a+'/'+n+'.');break;
+ case 19:q('Calcula f′(0) si f(x) = e^('+n+'x)·cos('+a+'x).',n,'Usa producto y cadena.','Al sustituir cero, el término con seno se anula, e⁰ = 1 y cos(0) = 1. Queda '+n+'.');break;
+ case 20:q('¿En qué x tiene un mínimo f(x) = x² − '+2*n+'x + '+a+'?',n,'Primero iguala f′ a cero.','f′(x) = 2x − '+2*n+'. En '+n+' se anula y f″ = 2 > 0 confirma el mínimo.');break;
+ case 21:q('Encuentra la abscisa del punto de inflexión de x³ − '+3*n+'x².',n,'Busca un cambio de signo en f″.','f″ = 6x − '+6*n+' cambia de negativo a positivo en x = '+n+'.');break;
+ case 22:q('Aproxima √('+(n*n+0.1)+') por linealización alrededor de '+n*n+'.',n+0.1/(2*n),'Usa f(a) + f′(a)·0,1.','La tangente predice '+n+' + 0,1/'+2*n+'.');break;
+ case 23:q('¿Qué se deduce si f′(a) = 0 y f″(a) < 0?','Hay un máximo local','Piensa en la concavidad.','La segunda derivada negativa en un punto estacionario implica máximo local.','Hay un mínimo local','Hay una inflexión','Es un máximo global necesariamente');break;
+ case 24:q('Si C(q) = '+b+'q² + '+n+'q + 50, ¿cuál es el costo marginal al producir '+a+' unidades?',2*b*a+n,'Evalúa C′ en la cantidad dada.','C′(q) = '+2*b+'q + '+n+'. El costo fijo desaparece al derivar.');break;
+ case 25:q('El precio es p(q) = '+(2*n+a)+' − q y el costo C(q) = '+a+'q + 2. ¿Qué cantidad maximiza el beneficio con q y precio no negativos?',n,'Calcula q·p(q) − C(q) y deriva.','B(q) = '+2*n+'q − q² − 2. En q = '+n+' la derivada se anula. B″ = −2 y la cantidad es factible.');break;
+ case 26:q('La demanda es Q(p) = '+(n*b+a)+' − '+b+'p. Calcula la elasticidad en valor absoluto en p = '+n+'.',n*b/a,'Usa |p·Q′(p)/Q(p)|.','Q vale '+a+' y Q′ vale −'+b+'. La elasticidad es '+n*b+'/'+a+'.');break;
+ case 27:q('Si C(q) = '+b+'q² + '+n+', ¿en cuánto supera C('+ (a+1)+') − C('+a+') al costo marginal en q = '+a+'?',b,'Compara el incremento exacto con C′(q).','Al expandir C(q+1) − C(q) queda '+2*b+'q + '+b+'. Al restar C′(q) queda '+b+'.');break;
+ case 28:q('Para f(x) = '+n+'x + 1 se desea |f(x) − f(2)| < 0,1. ¿Cuál es el mayor δ que funciona si |x − 2| < δ?',0.1/n,'Extrae el factor constante del valor absoluto.','|f(x) − f(2)| = '+n+'|x − 2|, así que basta y es óptimo tomar δ = 0,1/'+n+'.');break;
+ case 29:q('Para f(x) = x² en ['+a+', '+(a+n)+'], halla c tal que f′(c) sea igual a la pendiente secante.',a+n/2,'El teorema del valor medio se aplica a este polinomio.','2c debe igualar la suma de los extremos, '+(2*a+n)+'. Por tanto c es el punto medio.');break;
+ case 30:q('¿Cuál es un contraejemplo a «toda función continua es derivable» en cero?','|x|','Busca pendientes laterales distintas.','|x| es continua en cero y sus pendientes laterales difieren.','x³','sen(x)','x² + 1');break;
+ case 31:q('Si f es continua en [a,b], derivable en (a,b) y f(a) = f(b), con a < b, ¿qué garantiza Rolle?','Algún c interior cumple f′(c) = 0','Considera la pendiente de la secante que une los extremos.','La secante tiene pendiente cero. El teorema del valor medio da un punto interior con esa pendiente.','f es constante','El punto medio siempre es crítico','f(a) = 0');break;
+ }
+ return {u,k,title,hint,why,res,choices}
+}
+
+</script><script>const chapters=['Funciones y modelos','Límites y derivadas','Reglas de derivación','Aplicaciones de la derivada'];
+const book=[
+['1.1',10,1,'Una función en palabras, tabla, fórmula y gráfica','Una entrada tiene una única salida. Construye una tabla con x = 0, 1, 2 y contrasta cada pareja con la recta.','2x+1',1,'Un servicio cuesta 1 unidad fija y 2 por kilómetro. ¿Cuánto cuesta un viaje de 4 km?',9,'Sustituye los kilómetros por x.','La regla es 2x + 1. Para x = 4, el costo es 8 + 1.'],
+['1.2',23,1,'Elegir un modelo','En un modelo lineal el cambio por unidad es constante. En uno cuadrático la pendiente depende del punto. Compara las pendientes en 0 y en 2.','x²',1,'Si el área de un cuadrado pasa de lado 2 a lado 3, ¿en cuánto aumenta el área?',5,'Resta los valores de la función área.','A(3) − A(2) = 9 − 4 = 5 unidades cuadradas.'],
+['1.3',36,1,'Transformaciones y composición','Reemplazar x por x − h desplaza la curva h unidades a la derecha. Sumar k a la salida la traslada verticalmente.','(x-2)^2+1',2,'¿En qué x alcanza su mínimo (x − 2)² + 1?',2,'Busca dónde se anula el cuadrado.','El cuadrado nunca es negativo y vale cero en 2. El mínimo es 1 y su abscisa es 2.'],
+['1.4',45,1,'Crecimiento exponencial','En intervalos iguales, una exponencial positiva multiplica su valor por el mismo factor. Verifica qué pasa de x = 0 a 1 y de 1 a 2.','2^x',1,'Un índice parte de 3 y se duplica cada año. ¿Cuánto vale al completar 4 años?',48,'Multiplica cuatro veces por 2.','El modelo es 3·2^t. Al cabo de cuatro años, 3·16 = 48.'],
+['1.5',55,1,'Inversas y logaritmos','Invertir deshace la operación original. La gráfica de ln(x) es el reflejo de e^x respecto de y = x. Observa qué ocurre en x = 1.','ln(x)',1,'Si ln(x) = 2, ¿cuánto vale x?',Math.E**2,'Usa la función inversa de ln. Puedes responder e^2.','Aplicando la exponencial a ambos lados se obtiene x = e².'],
+['2.1',78,3,'De la secante a la tangente','Una secante une dos puntos. Al acercar el segundo al primero, su pendiente puede tender a la velocidad instantánea.','x²',1,'Si s(t) = t² metros, calcula la velocidad media entre 1 y 1,5 segundos.',2.5,'Divide el desplazamiento entre el tiempo transcurrido.','(2,25 − 1)/0,5 = 2,5 m/s. La velocidad instantánea en 1 es 2 m/s.'],
+['2.2',83,2,'Acercarse a un valor','El límite depende de lo que ocurre alrededor del punto. Una gráfica puede ocultar un hueco aislado. Prueba valores a ambos lados de 1.','(x^2-1)/(x-1)',1,'¿A qué valor tiende (x² − 1)/(x − 1) cuando x tiende a 1?',2,'Factoriza el numerador.','Para x distinto de 1, el cociente es x + 1. Se acerca a 2 aunque no esté definido en 1.'],
+['2.3',95,2,'Leyes de los límites','Puedes separar sumas y productos de límites finitos. En un cociente, verifica primero que el límite del denominador sea distinto de cero.','(x²+2)/(x+1)',1,'Halla el límite de (x² + 2)/(x + 1) cuando x tiende a 1.',1.5,'Comprueba primero el denominador.','Como el denominador tiende a 2, la sustitución es válida y el cociente tiende a 3/2.'],
+['2.4',104,7,'Controlar el error con ε y δ','Fija primero el error permitido en la salida. Trabaja hacia atrás para obtener una distancia suficiente en la entrada.','4x-1',1,'Para f(x) = 4x − 1 y a = 1, ¿cuál es el mayor δ que garantiza |f(x) − 3| < 0,2 si |x − 1| < δ?',0.05,'Extrae el factor 4 del valor absoluto.','|4x − 4| = 4|x − 1|. Por tanto, δ = 0,2/4 = 0,05.'],
+['2.5',114,2,'Continuidad en un punto','Revisa si existe el valor de la función, si existe el límite y si ambos coinciden. El valor que llena un hueco debe ser exactamente el límite.','(x^2-4)/(x-2)',2,'¿Qué valor debe tomar f(2) para extender de manera continua (x² − 4)/(x − 2)?',4,'Reduce la fracción para x distinto de 2.','La expresión simplificada es x + 2. Su límite en 2 es 4.'],
+['2.6',126,2,'Comportamiento al infinito','En un cociente de polinomios de igual grado, divide por la potencia mayor de x. Al alejar el zoom, identifica la altura a la que se acerca la curva.','(3x^2+1)/(x^2+1)',2,'Calcula la altura de la asíntota horizontal de (3x² + 1)/(x² + 1).',3,'Divide numerador y denominador por x².','Los términos con 1/x² tienden a 0 y queda 3/1.'],
+['2.7',140,3,'Derivada como tasa instantánea','Forma el cociente de incrementos con h distinto de cero. Simplifica antes de hacer tender h a cero. La unidad de la derivada es salida por unidad de entrada.','x²+x',1,'Para f(x) = x² + x, ¿cuánto vale f′(1) por definición?',3,'Expande f(1+h) y resta f(1).','El incremento es 3h + h². Dividirlo por h da 3 + h, cuyo límite es 3.'],
+['2.8',152,3,'La pendiente como nueva función','Asigna a cada punto derivable su pendiente. Activa la curva de la derivada y relaciona sus ceros con las tangentes horizontales de la función original.','x³-3x',1,'¿Cuántos ceros reales distintos tiene la derivada de x³ − 3x?',2,'Iguala 3x² − 3 a cero.','Las raíces son −1 y 1. Ambas corresponden a tangentes horizontales.'],
+['3.1',172,4,'Potencias y exponenciales','La regla de potencia baja el exponente y le resta una unidad. La exponencial natural es su propia derivada.','x²+e^x',0,'Calcula f′(0) para f(x) = x² + e^x.',1,'Deriva los sumandos por separado.','f′(x) = 2x + e^x. Al evaluar en cero resulta 1.'],
+['3.2',183,4,'Productos y cocientes','Para derivar u/v, combina u′v − uv′ y divide por v². Comprueba que v no se anula en el punto.','x²/(x+1)',1,'Evalúa la derivada de x²/(x + 1) en 1.',0.75,'Calcula [2x(x + 1) − x²]/(x + 1)².','Al evaluar queda (4 − 1)/4 = 3/4.'],
+['3.3',190,4,'Derivación trigonométrica','En radianes, la derivada del seno es el coseno y la del coseno es el negativo del seno. Observa dónde la primera curva alcanza un máximo.','sen(x)+cos(x)',0,'¿Cuál es la pendiente de sen(x) + cos(x) en π/2?',-1,'Evalúa cos(x) − sen(x).','cos(π/2) = 0 y sen(π/2) = 1, luego la pendiente es −1.'],
+['3.4',197,4,'Regla de la cadena','Localiza la operación exterior y multiplica su derivada, evaluada en la función interior, por la derivada de esa función interior.','(2x+1)^3',0,'Halla f′(0) para (2x + 1)³.',6,'Recuerda el factor 2.','La derivada es 6(2x + 1)². En cero vale 6.'],
+['3.5',208,4,'Derivación implícita','Piensa en y como función de x al derivar una relación. La gráfica muestra la semicircunferencia superior de x² + y² = 5.','sqrt(5-x^2)',1,'Calcula dy/dx en (1, 2) sobre x² + y² = 5.',-0.5,'La derivada de y² es 2yy′.','2x + 2yy′ = 0, por tanto y′ = −x/y = −1/2.'],
+['3.6',218,4,'Logaritmos y sus derivadas','Si u es positiva, la derivada de ln(u) es u′/u. Revisa el dominio antes de simplificar.','ln(x²+1)',1,'Halla la derivada de ln(x² + 1) en 1.',1,'Usa la cadena con u = x² + 1.','La derivada es 2x/(x² + 1), que vale 1 en el punto dado.'],
+['3.7',224,6,'Tasas de cambio y costo marginal','El costo marginal C′(q) aproxima cuánto costaría producir una unidad adicional. Contrasta la aproximación con el incremento exacto.','0.5x²+x',1,'Si C(q) = 0,5q² + q, ¿cuál es el costo marginal en q = 3?',4,'Deriva respecto de la cantidad.','C′(q) = q + 1. En 3 vale 4, mientras que C(4) − C(3) = 4,5.'],
+['3.8',237,6,'Crecimiento y decrecimiento','En un proceso con tasa relativa constante k se cumple y′ = ky. Un valor negativo de k representa decaimiento cuando y es positiva.','2e^(0.3x)',0,'Si un capital es 200e^(0,03t), ¿a qué ritmo crece en t = 0?',6,'Multiplica el capital inicial por la tasa relativa.','La derivada en cero es 0,03·200 = 6 unidades monetarias por unidad de tiempo.'],
+['3.9',245,5,'Variables que cambian juntas','Escribe una relación entre las variables y deriva respecto del tiempo antes de sustituir valores. La gráfica relaciona el lado de un cuadrado con su área.','x²',1,'El lado de un cuadrado crece a 3 cm/s. ¿Cuántos cm²/s aumenta el área cuando el lado mide 2 cm?',12,'Deriva A = l² respecto del tiempo.','dA/dt = 2l·dl/dt = 2·2·3 = 12.'],
+['3.10',251,5,'Linealización y diferenciales','Cerca de a, la tangente permite estimar f(a+h) mediante f(a) + f′(a)h. Aléjate del punto y compara la recta con la curva.','sqrt(x)',1,'Usa la tangente en 1 para aproximar √1,04.',1.02,'La pendiente en 1 es 1/2.','La estimación es 1 + 0,04/2 = 1,02.'],
+['3.11',259,4,'Funciones hiperbólicas','Combina e^x y e^(−x) por suma o resta. La semisuma define cosh y la semidiferencia define senh. Al derivar una obtienes la otra.','(e^x-e^(-x))/2',0,'¿Cuánto vale la derivada de senh(x) en cero?',1,'Evalúa cosh(0).','La semisuma en cero es (1 + 1)/2 = 1.'],
+['4.1',276,5,'Extremos locales y absolutos','En un intervalo cerrado compara todos los valores críticos interiores con las imágenes de ambos extremos.','x³-3x',-1,'¿Cuál es el máximo absoluto de x³ − 3x en [−2, 2]?',2,'Evalúa −2, −1, 1 y 2.','Las imágenes son −2, 2, −2 y 2. El máximo se alcanza en dos puntos.'],
+['4.2',287,7,'Teorema del valor medio','Verifica continuidad en el intervalo cerrado y derivabilidad en el abierto. Luego iguala la pendiente instantánea a la pendiente secante.','x²',1,'Para x² en [0, 2], ¿en qué c interior la pendiente instantánea es igual a la media?',1,'Iguala 2c a (4 − 0)/2.','La pendiente media es 2. Por ello 2c = 2 y c = 1.'],
+['4.3',293,5,'Crecimiento y concavidad','La primera derivada describe el crecimiento y la segunda, la variación de la pendiente. Un punto de inflexión requiere un cambio de concavidad.','(x-1)^3',1,'¿En qué x cambia la concavidad de (x − 1)³?',1,'Estudia el signo de 6(x − 1).','La segunda derivada es negativa a la izquierda de 1 y positiva a la derecha.'],
+['4.4',304,2,'Regla de L’Hôpital','Comprueba primero la forma indeterminada y las hipótesis de derivabilidad. En un caso 0/0 puedes estudiar el límite del cociente de derivadas cuando este existe y el denominador derivado no se anula cerca del punto.','(e^(2x)-1)/x',0,'Calcula el límite de (e^(2x) − 1)/x cuando x tiende a 0.',2,'Es una forma 0/0. Deriva numerador y denominador por separado.','El cociente de derivadas es 2e^(2x)/1, cuyo límite es 2.'],
+['4.5',315,5,'Esbozar una curva','Localiza dominio, simetrías, cortes y asíntotas. Después usa las dos primeras derivadas para justificar la forma del dibujo.','x/(x²+1)',1,'¿En qué x positivo tiene una tangente horizontal la función x/(x² + 1)?',1,'Anula el numerador de la derivada.','La derivada es (1 − x²)/(x² + 1)². Su única raíz positiva es 1.'],
+['4.6',323,5,'Comprobar una gráfica con cálculo','Una escala mal elegida puede esconder extremos próximos entre sí. Acerca el zoom al origen y contrasta lo que ves con el signo de la derivada.','x³-0.03x',0.1,'¿En qué x positivo tiene su mínimo local x³ − 0,03x?',0.1,'Resuelve 3x² − 0,03 = 0.','En 0,1 la derivada cambia de negativa a positiva. En −0,1 se produce el cambio opuesto.'],
+['4.7',330,6,'Optimización económica','Expresa el beneficio como ingreso menos costo. Delimita las cantidades factibles, compara extremos y puntos críticos e interpreta la respuesta.','-x²+4x-1',2,'Si p(q) = 6 − q y C(q) = 2q + 1, ¿qué q maximiza el beneficio en [0, 6]?',2,'El ingreso es q·p(q).','B(q) = −q² + 4q − 1. En 2 alcanza 3, por encima de −1 y −13 en los extremos.'],
+['4.8',345,5,'Método de Newton','Para aproximar una raíz, usa el corte con el eje horizontal de la tangente en el valor actual. La iteración requiere pendiente distinta de cero y puede no converger.','x²-2',1,'Da el primer paso de Newton para x² − 2 desde x₀ = 1. ¿Cuánto vale x₁?',1.5,'Calcula x₀ − f(x₀)/f′(x₀).','La tangente en 1 corta el eje en 1 − (−1)/2 = 1,5.'],
+['4.9',350,4,'Antiderivadas','Busca una función que al derivarla produzca la dada. Dos primitivas en un mismo intervalo difieren en una constante. Activa la derivada para comprobar tu propuesta.','x²+1',1,'Si F′(x) = 2x y F(0) = 1, ¿cuánto vale F(2)?',5,'Determina la constante de F(x) = x² + C.','El dato inicial exige C = 1. Así F(2) = 4 + 1 = 5.']
+];
+function reading(){return (db.sections??={})}
+function status8(i){return reading()[i]?.ok?'Resuelto':reading()[i]?.tries?'Reintentar':'Abrir'}
+function tally(c){return book.reduce((n,u,i)=>n+Number((!c||+u[0][0]===c)&&!!reading()[i]?.ok),0)}
+function bookLead(){
+ const cur=Number.isInteger(db.last8)&&book[db.last8]?db.last8:0;
+ return '<div class="bookLead between"><div class="row"><span class="symbol">'+icon('estudio',23)+'</span><div><strong>Stewart · 8.ª edición</strong><br><small>'+book[cur][0]+' · '+esc(book[cur][3])+' · pág. '+book[cur][1]+'</small></div></div><div class="inline">'+btn('Índice',"go('estudio')",'link')+btn(db.last8==null?'Empezar lectura':'Retomar lectura',"go('s"+cur+"')")+'</div></div>'
+}
+function contents(){
+ const cur=book[db.last8]?.[0][0]||'1';
+ $('page').innerHTML=title('Stewart · 8.ª edición','Cálculo de una variable · Trascendentes tempranas',btn('Práctica por temas',"go('practica')",'btn','pen'))+
+ '<section class="card stack"><div class="between"><h2>'+tally()+' de 33 retos resueltos</h2>'+btn('Hacer diagnóstico',"start('Diagnóstico')",'link')+'</div><div class="bar"><div style="width:'+100*tally()/33+'%"></div></div><p class="muted">Capítulos 1 a 4 · Páginas de referencia de la edición impresa en español. Las guías y los retos son originales de Ulises.</p><label>Ir a una sección <select onchange="if(this.value)go(this.value)"><option value="">Elige un tema</option>'+book.map((u,i)=>'<option value="s'+i+'">'+u[0]+' · '+esc(u[3])+'</option>').join('')+'</select></label></section><div class="stack spacer">'+chapters.map((c,n)=>'<details class="card chapter" '+(+cur===n+1?'open':'')+'><summary>'+(n+1)+'. '+c+' <small> · '+tally(n+1)+'/'+[5,8,11,9][n]+'</small></summary>'+book.map(([id,p,u,t],i)=>+id[0]===n+1?'<button class="topic" onclick="go(\'s'+i+'\')"><span class="symbol s'+n+'">'+id+'</span><span class="fill"><strong>'+esc(t)+'</strong><small>Página '+p+'</small></span><span class="'+(reading()[i]?.ok?'done':'link')+'">'+status8(i)+'</span></button>':'').join('')+'</details>').join('')+'</div>'+shortcuts()
+}
+function bookGraph(i){
+ let a=book[i],x=a[6],y=parseMath(a[5])(x);
+ Object.assign(gs,{formula:a[5],extra:'',a:x,zoom:1,cx:x,cy:Number.isFinite(y)?y:0,tan:true,der:['2.8','4.3','4.9'].includes(a[0])});
+ if(a[0]==='4.6')Object.assign(gs,{cx:0,cy:0,zoom:6});
+ go('grafica')
+}
+function note8(i){
+ let u=book[i];newNote(false,u[2]);$('textnote').value='Stewart · '+u[0]+' · p. '+u[1]+' · '+u[3]+String.fromCharCode(10)
+}
+function section8(i){
+ const [id,page,u,t,idea,expr,x,task,answer8,clue,why]=book[i],rec=reading()[i]||{};
+ db.last8=i;save();
+ $('page').innerHTML='<div class="study">'+title(id+' · '+esc(t),'Stewart · 8.ª edición · Página '+page,btn('Índice',"go('estudio')",'btn','estudio'))+
+ '<div class="card stack"><h2>'+chapters[Number(id[0])-1]+'</h2><p>'+esc(idea)+'</p><div class="formula">f(x) = '+esc(expr)+'</div><div class="inline">'+btn('Explorar gráfica','bookGraph('+i+')','btn','chart')+btn('Tomar nota','note8('+i+')','btn','pen')+'</div><hr style="border:0;border-top:1px solid var(--line);width:100%"><h2>Reto de la sección</h2><p>'+esc(task)+'</p><form class="stack" onsubmit="event.preventDefault();grade8('+i+')"><div class="answer"><input id="solve8" class="field" aria-label="Respuesta al reto" placeholder="Resultado numérico" required maxlength="100" autocomplete="off"><button class="primary">Comprobar</button></div><small>Admite fracciones, expresiones y decimales redondeados a tres cifras decimales.</small></form><div id="feed8" role="status">'+(rec.ok?'<div class="result">Ya resolviste este reto. '+esc(why)+'</div>':'')+'</div><details><summary>Ver pista</summary><p>'+esc(clue)+'</p></details><div class="between">'+btn('Más práctica del tema',"start('Práctica',"+u+")",'link')+btn('Guía complementaria',"go('tema"+u+"')",'link')+'</div></div><div class="between spacer">'+(i?btn('Anterior · '+book[i-1][0],"go('s"+(i-1)+"')",'btn'):'<span></span>')+(i<32?btn('Siguiente · '+book[i+1][0],"go('s"+(i+1)+"')"):btn('Ver mi progreso',"go('progreso')"))+'</div></div>'
+}
+function grade8(i){
+ let v;const feedback=$('feed8'),q=book[i];
+ try{v=parseMath($('solve8').value,true)(0);if(!Number.isFinite(v))throw 1}catch{feedback.textContent='Escribe una expresión numérica válida, como 3/2.';return}
+ const ok=Math.abs(v-q[8])<=.00051, rec=reading()[i]??={tries:0,ok:false};
+ rec.tries++;rec.ok=rec.ok||ok;save();
+ feedback.innerHTML='<div class="result '+(ok?'':'bad')+'">'+(ok?'<b>Correcto.</b> '+esc(q[10]):'Vuelve a intentarlo. '+esc(q[9]))+'</div>'+(!ok?'<details><summary>Consultar solución</summary><p>'+esc(q[10])+'</p></details>':'')
+}
+
+function parseMath(raw,constant=false){
+ if(constant&&raw.includes('='))throw 1;const src=raw.toLowerCase().replace(/^(?:f\(x\)|g\(x\)|y)\s*=/,'').replaceAll('π','pi').replaceAll('−','-').replace(/[·×]/g,'*').replaceAll('÷','/').replaceAll('²','^2').replaceAll('³','^3').replace(/,/g,'.').replaceAll('√','sqrt').replace(/\s+/g,'');
+ if(!src || src.length>130)throw 1;
+ const t=src.match(/(?:\d+\.?\d*|\.\d+)|asin|acos|atan|sqrt|sin|sen|cos|tan|ln|log|abs|exp|pi|e|x|[()+*/^-]/g)||[];
+ if(t.join('')!==src)throw 1;
+ const lib={sin:Math.sin,sen:Math.sin,cos:Math.cos,tan:v=>Math.abs(Math.cos(v))<1e-13?NaN:Math.tan(v),asin:Math.asin,acos:Math.acos,atan:Math.atan,ln:Math.log,log:Math.log10,abs:Math.abs,exp:Math.exp,sqrt:Math.sqrt};
+ let i=0;
+ function term(min=0){
+ let a=t[i++],f;
+ if(a==='-'||a==='+'){let b=term(3);f=x=>a==='-'?-b(x):b(x)}
+ else if(a==='x'&&!constant)f=x=>x;
+ else if(a==='pi'||a==='e')f=()=>a==='pi'?Math.PI:Math.E;
+ else if(!isNaN(Number(a)))f=()=>Number(a);
+ else if(a==='(' || lib[a]){
+ if(a!=='('&&t[i++]!=='(')throw 1;
+ let b=term();if(t[i++]!==')')throw 1;f=a==='('?b:x=>lib[a](b(x))
+ }else throw 1;
+ while(i<t.length&&t[i]!==')'){
+ let op=t[i],implicit=!['+','-','*','/','^'].includes(op);
+ if(implicit){if(!isNaN(Number(t[i-1]))&&!isNaN(Number(t[i])))throw 1;op='*'}
+ let p=op==='^'?4:(op==='+'||op==='-')?1:2;
+ if(p<min)break;
+ if(!implicit)i++;
+ let l=f,r=term(op==='^'?p:p+1);
+ f=x=>{const u=l(x),v=r(x);if(!Number.isFinite(u)||!Number.isFinite(v))return NaN;return op==='+'?u+v:op==='-'?u-v:op==='*'?u*v:op==='/'?u/v:u**v};
+ }return f
+ }
+ let f=term();if(i!==t.length)throw 1;return f
+}
+function slope(f,x){
+ const y=f(x);if(!Number.isFinite(y))return NaN;
+ let h=1e-5*Math.max(1,Math.abs(x)),l=(y-f(x-h))/h,r=(f(x+h)-y)/h;
+ if(!isFinite(l)||!isFinite(r)||Math.abs(l-r)>0.001*Math.max(1,Math.abs(l),Math.abs(r)))return NaN;
+ return (l+r)/2
+}
+const gs={formula:'x³ − 3x',extra:'',a:1.35,tan:true,der:false,dots:true,zoom:1,cx:0,cy:0};
+let observePlot,drawPlot;
+const fmt=(n,d=3)=>Number.isFinite(n)?String(+n.toFixed(d)):'indef.';
+function preset(v,a=1){Object.assign(gs,{formula:v,extra:'',cx:0,cy:0,zoom:1,a});go('grafica')}
+function graphHTML(big=false){
+ return '<section class="card graph"><div class="cardtitle"><h2>'+icon('chart',23)+'Graficadora</h2><div class="row">'+(big?ib('download','Descargar gráfica','downloadPlot()'):ib('expand','Ampliar graficadora',"go(\'grafica\')"))+'</div></div>'+
+ '<label class="inputbar"><i class="swatch"></i>f(x) = <input aria-label="Función f de x" autocomplete="off" spellcheck="false" id="fx"><button type="button" onclick="graphHelp()" title="Ayuda de escritura" aria-label="Ayuda de escritura">'+icon('help')+'</button></label>'+
+ (big?'<label class="inputbar"><i class="swatch" style="background:#148775"></i>g(x) = <input aria-label="Función g de x" autocomplete="off" spellcheck="false" placeholder="Otra función (opcional)" id="gx"><button onclick="clearOther()" aria-label="Borrar segunda función">'+icon('close')+'</button></label>':'')+
+ '<div id="gerr" class="error" role="alert"></div><div class="plot"><canvas id="plane" aria-label="Plano cartesiano. Usa el control de x para mover el punto."></canvas><div class="zooms">'+ibare('plus','Acercar','zoomBy(1.3)')+ibare('minus','Alejar','zoomBy(1/1.3)')+ibare('center','Centrar y restablecer escala','zoomBy(0)')+'</div></div>'+
+ '<div class="controls">'+[['tan','Tangente','#ed8937'],['der','Derivada','#1883ce'],['dots','Cuadrícula','#6948e7']].map(([k,n,c])=>'<label class="switch" style="--c:'+c+'"><input type="checkbox" id="'+k+'" '+(gs[k]?'checked':'')+'>'+n+'</label>').join('')+'</div>'+
+ '<div class="slide"><b>x =</b><input id="at" aria-label="Valor de x" type="number" step="0.05" min="-10000" max="10000"><input id="slide" aria-label="Mover el punto" type="range" step="0.01"><span class="slope" id="m"></span></div>'+
+ (big?'<div class="between spacer"><span id="coords" class="muted"></span><button class="link" onclick="newNote(true)">'+icon('pen')+' Anotar función</button></div><div class="inline spacer">'+['x³ − 3x','sen(x)','abs(x)','ln(x)','1/x','−x² + 4x'].map((s,i)=>'<button class="btn" onclick="preset(this.innerText,'+[1.35,0,0,1,1,2][i]+')">'+s+'</button>').join('')+'</div><p class="muted spacer">Arrastra el plano para desplazarte o el punto para moverlo sobre la curva. El ángulo se mide en radianes. La pendiente y la derivada son aproximaciones numéricas.</p>':'')+'</section>'
+}
+function graphHelp(){modal('Escribe una función','<div class="stack"><p>Usa <b>x</b> como variable y paréntesis para agrupar operaciones.</p><div class="formula">x^3 - 3x<br>2sen(x) + cos(x)<br>sqrt(x+1) / (x+2)<br>e^(-x^2)</div><p>También puedes usar pi, abs, exp, tan, asin, acos, atan, ln (natural) y log (base 10). Ángulos en radianes.</p><p class="muted">Mueve el punto con el deslizador. Una aproximación numérica puede fallar en discontinuidades o cambios muy rápidos. Verifica la derivabilidad con límites laterales.</p></div>')}
+function zoomBy(n){if(n)gs.zoom=Math.max(.03,Math.min(90,gs.zoom*n));else Object.assign(gs,{cx:0,cy:0,zoom:1});drawPlot()}
+function clearOther(){$('gx').value='';$('gx').oninput()}
+function downloadPlot(){let a=document.createElement('a');a.href=$('plane').toDataURL();a.download='Ulises-grafica.png';a.click()}
+function initGraph(){
+ const cv=$('plane'),ctx=cv.getContext('2d'),at=$('at'),slider=$('slide'),other=$('gx');
+ let f,g,W,H,S,X,Y,drag,px,py;
+ function compile(){
+ $('gerr').textContent='';f=null;g=null;
+ try{f=parseMath(gs.formula);if(other&&gs.extra.trim())g=parseMath(gs.extra)}
+ catch{$('gerr').textContent='Revisa '+(f?'g(x)':'f(x)')+'. Ejemplo válido: x^2 + 2x. Usa el signo de ayuda para ver más.'}
+ drawPlot()
+ }
+ $('fx').value=gs.formula;$('fx').oninput=e=>{gs.formula=e.target.value;compile()};
+ if(other){other.value=gs.extra;other.oninput=e=>{gs.extra=e.target.value;compile()}}
+ for(const k of ['tan','der','dots'])$(k).onchange=e=>{gs[k]=e.target.checked;drawPlot()};
+ function move(a,follow){gs.a=Math.max(-10000,Math.min(10000,+a.toFixed(4)));if(follow){let y=f?.(gs.a);if(Math.abs(gs.a-gs.cx)>W/S*.47)gs.cx=gs.a;if(isFinite(y)&&Math.abs(y-gs.cy)>H/S*.45)gs.cy=y}drawPlot()}
+ at.oninput=()=>{if(at.value!==''&&isFinite(+at.value))move(+at.value,true)};at.onblur=()=>at.value=gs.a;
+ slider.oninput=()=>move(+slider.value,false);
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag={x:e.offsetX,y:e.offsetY,cx:gs.cx,cy:gs.cy,on:Math.hypot(e.offsetX-px,e.offsetY-py)<24}};
+ cv.onpointermove=e=>{if(!drag)return;if(drag.on)move((e.offsetX-X)/S,false);else{gs.cx=drag.cx-(e.offsetX-drag.x)/S;gs.cy=drag.cy+(e.offsetY-drag.y)/S;drawPlot()}};
+ cv.onlostpointercapture=()=>drag=null;cv.onpointerup=e=>{if(drag&&Math.hypot(e.offsetX-drag.x,e.offsetY-drag.y)<4)move((e.offsetX-X)/S,false);drag=null};
+ drawPlot=()=>{
+ W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;
+ let dpr=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.scale(dpr,dpr);
+ S=Math.min(W/9.8,H/6.6)*gs.zoom;X=W/2-gs.cx*S;Y=H/2+gs.cy*S;
+ const x0=-X/S,x1=(W-X)/S,y0=(Y-H)/S,y1=Y/S;
+ slider.min=Math.floor(x0*100)/100;slider.max=Math.ceil(x1*100)/100;slider.value=gs.a;if(document.activeElement!==at)at.value=gs.a;
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ const line=(x,y,a,b,c,w=1)=>{ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=w;ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()};
+ let u=10**Math.floor(Math.log10(40/S)),step=[1,2,5,10].find(z=>z*u*S>=35)*u;
+ let xs=[],ys=[];for(let i=0;i<100;i++){let x=(Math.ceil(x0/step)+i)*step,y=(Math.ceil(y0/step)+i)*step;if(x<=x1)xs.push(x);if(y<=y1)ys.push(y)}
+ if(gs.dots){for(let v of xs)line(X+v*S,0,X+v*S,H,'#e7e8f2');for(let v of ys)line(0,Y-v*S,W,Y-v*S,'#e7e8f2')}
+ line(0,Y,W,Y,'#9399b0',1.15);line(X,0,X,H,'#9399b0',1.15);
+ ctx.font='12px Segoe UI, sans-serif';ctx.fillStyle='#666d86';ctx.textAlign='center';
+ for(let v of xs){let x=X+v*S;if(x>13&&x<W-24&&Y>=0&&Y<H-16)ctx.fillText(fmt(v,4),v?x:x-10,Y+16)}
+ ctx.textAlign='right';for(let v of ys){let y=Y-v*S;if(v&&y>19&&y<H-7&&X>22&&X<W)ctx.fillText(fmt(v,4),X-8,y+4)}
+ ctx.font='italic 15px Georgia';ctx.fillText('x',W-8,Y-8);ctx.fillText('y',X-9,14);
+ const curve=(fun,c,w)=>{
+ ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineJoin='round';ctx.beginPath();let prev;
+ for(let p=0;p<=W;p+=.65){let y=Y-fun((p-X)/S)*S;if(!isFinite(y)||Math.abs(y)>H*10){prev=undefined;continue}
+ if(prev===undefined||Math.abs(y-prev)>H*1.3)ctx.moveTo(p,y);else ctx.lineTo(p,y);prev=y}ctx.stroke()
+ };
+ let a=gs.a,b=f?.(a),m=f?slope(f,a):NaN;
+ if(g)curve(g,'#148775',2.6);
+ if(f&&gs.der)curve(x=>slope(f,x),'#1883ce',2.2);
+ if(f)curve(f,'#6844e7',3.1);
+ if(gs.tan&&isFinite(m)){ctx.setLineDash([7,5]);line(0,Y-(b+m*(x0-a))*S,W,Y-(b+m*(x1-a))*S,'#ed8937',2.3);ctx.setLineDash([])}
+ px=X+a*S;py=Y-b*S;
+ let coord='('+fmt(a)+'; '+fmt(b)+')';
+ if(isFinite(b)&&px>=0&&px<W&&py>=0&&py<H){
+ ctx.beginPath();ctx.arc(px,py,6.6,0,Math.PI*2);ctx.fillStyle='#6844e7';ctx.fill();ctx.lineWidth=2.4;ctx.strokeStyle='white';ctx.stroke();
+ ctx.font='500 13px Segoe UI, sans-serif';let tw=ctx.measureText(coord).width+20,tx=Math.max(5,Math.min(W-tw-5,px+13)),ty=py>46?py-41:py+13;
+ if(tx+tw>W-55&&ty<120)tx=Math.max(3,px-tw-13);
+ ctx.beginPath();ctx.roundRect(tx,ty,tw,29,7);ctx.fillStyle='#29283f';ctx.fill();ctx.textAlign='left';ctx.fillStyle='white';ctx.fillText(coord,tx+10,ty+19)
+ }
+ $('m').textContent=isFinite(m)?'Pendiente ≈ '+fmt(m):'Sin pendiente estimada';
+ if($('coords'))$('coords').textContent='f('+fmt(a)+') ≈ '+fmt(b)+(g?'   ·   g('+fmt(a)+') ≈ '+fmt(g(a)):'')
+ };compile();observePlot=new ResizeObserver(drawPlot);observePlot.observe(cv)
+}
+</script><script>const $=id=>document.getElementById(id);
+const paths={
+ inicio:'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',
+ estudio:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
+ grafica:'M4 3v17h17M2 14c9 0 6-9 10-9s2 10 9 4',
+ chart:'M4 3v17h17M2 14c9 0 6-9 10-9s2 10 9 4',
+ cuaderno:'M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M11 8h5M11 12h4',
+ progreso:'M4 20v-7M11 20V4M18 20V9',
+ calendar:'M4 5h16a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1M7 3v4M17 3v4M3 10h18',
+ plus:'M12 5v14M5 12h14',minus:'M5 12h14',close:'M6 6l12 12M6 18 18 6',expand:'M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5',
+ center:'M12 2v4m0 12v4M2 12h4m12 0h4 M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0',
+ help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17h.01',
+ pen:'m4 16 12-12 4 4-12 12-5 1zM13 7l4 4',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+ spark:'M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M19 2v6m-3-3h6',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+ check:'M4 12l5 5L20 6',review:'M4 11a8 8 0 1 1 1 6M4 5v6h6M12 8v4l3 2',
+ play:'M7 4 20 12 7 20z',bolt:'M14 2 4 14h7l-1 8 10-13h-7z',file:'M5 3h10l4 4v14H5zM9 12h6M9 16h4M14 3v5h5',
+ list:'M4 5h16v15H4zM9 3h6v4H9zM8 11h8M8 15h6'
+};
+function icon(k,s=19){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
+function ibare(k,label,action){return '<button title="'+label+'" aria-label="'+label+'" onclick="'+action+'">'+icon(k)+'</button>'}
+function ib(...args){return ibare(...args).replace('<button','<button class="ico"')}
+function btn(label,action,c='primary',ico=''){return '<button class="'+c+'" onclick="'+action+'">'+(ico?icon(ico,18):'')+label+'</button>'}
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+let db={v:1,history:[],notes:[],read:[],quiz:null,seen:[],last:0},screen='inicio',clock,tm;
+const key='ulises-v1',navs={inicio:'Inicio',estudio:'Temario',grafica:'Graficadora',cuaderno:'Cuaderno',progreso:'Progreso'};
+try{let saved=JSON.parse(localStorage.getItem(key));if(saved?.v===1)db=saved}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{toast('No se pudo guardar. Descarga una copia desde Ajustes.');return false}}
+function toast(v){$('toast').textContent=v;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',3900)}
+function modal(title,html){$('pop').innerHTML='<div class="cardtitle"><h2>'+title+'</h2>'+ib('close','Cerrar',"$('pop').close()")+'</div>'+html;if(!$('pop').open)$('pop').showModal()}
+function title(h,s='',side=''){return '<section class="title"><div><h1>'+h+'</h1>'+(s?'<p>'+s+'</p>':'')+'</div>'+side+'</section>'}
+function go(to){if(location.hash==='#'+to)render();else location.hash=to}
+window.onhashchange=render;
+function render(){
+ clearInterval(clock);observePlot?.disconnect();$('pop').close();screen=location.hash.slice(1)||'inicio';
+ let dest=(screen.startsWith('tema')||/^s[0-9]/.test(screen)||screen==='practica')?'estudio':screen==='sesion'?'estudio':screen;
+ document.querySelector('nav').innerHTML=Object.keys(navs).map(k=>btn(navs[k],"go('"+k+"')",dest===k?'on':'',k)).join('');
+ const page=$('page');
+ if(screen==='grafica')page.innerHTML=title('Laboratorio de funciones','Compara curvas y explora la pendiente en cada punto.',btn('Volver al inicio',"go('inicio')",'btn'))+'<div class="big">'+graphHTML(true)+'</div>';
+ else if(screen==='estudio')contents();
+ else if(screen==='practica')syllabus();
+ else if(/^s[0-9]{1,2}$/.test(screen)&&book[+screen.slice(1)])section8(+screen.slice(1));
+ else if(/^tema[0-7]$/.test(screen))lesson(+screen[4]);
+ else if(screen==='sesion'&&db.quiz)showQuiz();
+ else if(screen==='progreso')progress();
+ else if(screen==='cuaderno')notebook();
+ else home();
+ if($('plane'))initGraph();
+ if(screen==='grafica'&&book[db.last8])document.querySelector('.title').insertAdjacentHTML('beforeend',btn('Retomar § '+book[db.last8][0],"go('s"+db.last8+"')",'btn','estudio'));
+ if(screen==='progreso')document.querySelector('.title').insertAdjacentHTML('afterend','<div class="bookLead between"><div><strong>Stewart · '+tally()+' de 33 retos resueltos</strong><p class="muted">Los retos de lectura se cuentan aparte de las sesiones de práctica.</p></div>'+btn('Ver secciones',"go('estudio')",'btn')+'</div>');
+ window.scrollTo(0,0)
+}
+function mesh(){
+ let paths='';
+ function point(x,y){
+ const u=333+76*x+54*y,v=121+20*y-9*x+38*Math.sin(x*2.2+y*1.2)-24*y*y+18*x*x;
+ return u.toFixed(2)+' '+v.toFixed(2)
+ }
+ for(let k=0;k<2;k++)for(let i=-22;i<=22;i++){
+ let d='';for(let j=-40;j<=40;j++){let t=i/15,s=j/26;d+=(j===-40?'M':'L')+(k?point(t,s):point(s,t))}
+ paths+='<path d="'+d+'"/>'
+ }
+ return '<svg class="mesh" aria-hidden="true" viewBox="0 0 420 220" preserveAspectRatio="xMaxYMid slice"><defs><linearGradient id="silk"><stop stop-color="white" stop-opacity="0"/><stop offset=".39" stop-color="white" stop-opacity=".25"/><stop offset="1" stop-color="white" stop-opacity=".68"/></linearGradient></defs><g fill="none" stroke="url(#silk)" stroke-width=".76">'+paths+'</g></svg>'
+}
+function solved(i){return new Set(db.history.filter(h=>h.u===i&&h.ok).map(h=>h.k)).size}
+function pending(){let map=new Map();for(let h of db.history){let id=h.u*4+h.k;if(h.ok)map.delete(id);else map.set(id,h)}return [...map.values()]}
+function recommend(){return pending()[0]?.u??units.findIndex((_,i)=>solved(i)<4)}
+function topic(i,full=false){
+ let u=units[i],s=solved(i);
+ return '<button class="topic" onclick="go(\'tema'+i+'\')"><span class="symbol s'+(i%4)+'">'+u[1]+'</span><span class="fill"><strong>'+u[0]+'</strong><small>'+(full?u[2]:s+' de 4 ejercicios')+'</small></span>'+(s===4?'<span class="done">'+icon('check')+'</span>':'<span class="ring" style="border:0;background:radial-gradient(closest-side,white 76%,transparent 80%),conic-gradient(#7456e5 '+s*25+'%,#ebedf5 0)"></span>')+'</button>'
+}
+function shortcuts(){return '<h2 class="section">Entrenamiento</h2><div class="tiles">'+[['bolt','Práctica rápida','5 ejercicios variados',"start(\'Práctica rápida\')"],['clock','Simulacro de parcial','10 ejercicios · 25 min',"start(\'Parcial\')"],['review','Repasar errores',pending().length+' pendientes',"review()"]].map(([iconKey,name,d,action],i)=>'<button class="card tile" onclick="'+action+'"><span class="symbol s'+(i+1)+'">'+icon(iconKey,22)+'</span><span><strong>'+name+'</strong><small>'+d+'</small></span></button>').join('')+'</div>'}
+function home(){
+ let q=db.quiz,diag=db.seen.includes('Diagnóstico'),r=recommend(),i=r<0?0:r;
+ let date=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+ let h=q?'Retoma tu sesión':diag?'Práctica guiada':'Diagnóstico inicial',sub=q?q.mode+' · '+q.answers.length+' de '+q.qs.length:diag?units[i][0]:'8 preguntas · 15 min aprox.';
+ $('page').innerHTML=title('Mi espacio<span class="purple">.</span>','Cálculo diferencial · Guardado en este navegador','<span class="row date">'+icon('calendar')+date[0].toUpperCase()+date.slice(1)+'</span>')+
+ bookLead()+'<div class="dashboard">'+graphHTML()+'<div class="col"><section class="hero">'+mesh()+'<span class="badge">'+icon('spark',18)+' '+(q?'En curso':diag?'Siguiente sesión':'Punto de partida')+'</span><h2>'+h+'</h2><p>'+sub+'</p>'+btn(q?'Continuar':diag?'Practicar':'Comenzar',q?"go('sesion')":diag?"start('Práctica',"+i+")":"start('Diagnóstico')",'white','play')+'</section><section class="card route"><div class="cardtitle"><h2>Ruta de estudio</h2>'+btn('Ver todo',"go('practica')",'link')+'</div>'+[0,1,2,3].map(j=>topic((j+Math.min(i,4))%8)).join('')+'</section></div></div>'+shortcuts()
+}
+function syllabus(){
+ $('page').innerHTML=title('Práctica por temas','Guías complementarias · Stewart, 8.ª edición',btn('Hacer diagnóstico',"start('Diagnóstico')",'btn','list'))+
+ '<div class="grid2">'+units.map((u,i)=>'<div class="card stack">'+topic(i,true)+'<div class="bar"><div style="width:'+solved(i)*25+'%"></div></div><div class="between"><small>'+solved(i)+' de 4 ejercicios'+(db.read.includes(i)?' · Guía leída':'')+'</small>'+btn('Practicar',"start('Práctica',"+i+")",'link','pen')+'</div></div>').join('')+'</div>'+shortcuts()+'<div class="card spacer"><h3>Material de apoyo</h3><p class="spacer"><a href="https://ciencias.bogota.unal.edu.co/departamentos_e_institutos/matematicas/curso-de-calculo-diferencial/" target="_blank" rel="noopener">Talleres de Cálculo Diferencial de la UNAL</a></p><p><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/" target="_blank" rel="noopener">Problemas de diferenciación del MIT con soluciones (en inglés)</a></p></div>'
+}
+function toggleRead(i){db.read=db.read.includes(i)?db.read.filter(x=>x!==i):db.read.concat(i);save();lesson(i)}
+function lesson(i){
+ const u=units[i];db.last=i;save();
+ $('page').innerHTML='<div class="study">'+title(u[0],'Busca en el Stewart el tema «'+u[3]+'».',btn('Temario',"go('estudio')",'btn','estudio'))+
+ '<section class="card"><h2>Idea central</h2><p>'+u[4]+'</p><div class="formula">'+u[5]+'</div><h3>Ejemplo explicado</h3><p>'+u[6]+'</p><div class="inline spacer">'+btn('Explorar gráfica','preset(units['+i+'][9],units['+i+'][10])','btn','chart')+btn('Tomar nota','newNote(false,'+i+')','btn','pen')+'</div><h3>Para razonar</h3><p>'+u[7]+'</p><details><summary>Contrastar mi razonamiento</summary><p>'+u[8]+'</p></details><div class="between spacer">'+btn(db.read.includes(i)?'Guía leída':'Marcar como leída','toggleRead('+i+')','link',db.read.includes(i)?'check':'estudio')+btn('Practicar 4 ejercicios',"start('Práctica',"+i+")",'primary','pen')+'</div></section></div>'
+}
+function review(){if(!pending().length){modal('Repasar errores','<p>No hay errores pendientes. Cuando falles un ejercicio podrás practicar aquí una variante del mismo tipo.</p><div class="spacer">'+btn('Práctica rápida',"start('Práctica rápida')")+'</div>');return}start('Repaso')}
+function start(mode,u,replace=false){
+ if(db.quiz&&!replace){modal('Sesión pendiente','<p>Si comienzas otra sesión se conservarán los intentos ya calificados y se cerrará la anterior.</p><div class="inline spacer">'+btn('Continuar sesión',"go('sesion')")+btn('Empezar otra',"start('"+mode+"',"+u+",true)",'btn')+'</div>');return}
+ let ids=Array.from({length:32},(_,i)=>i);
+ for(let i=31;i>0;i--){let j=rand(i+1);[ids[i],ids[j]]=[ids[j],ids[i]]}
+ let qs=mode==='Diagnóstico'?[1,4,8,12,16,20,24,28].map(id=>question(id>>2,id%4)):mode==='Repaso'?pending().map(h=>question(h.u,h.k)):mode==='Práctica'?[0,1,2,3].map(j=>question(u,j)):ids.slice(0,mode==='Parcial'?10:5).map(id=>question(id>>2,id%4));
+ db.quiz={mode,qs,answers:[],begin:Date.now(),feedback:false,hint:false};save();$('pop').close();go('sesion')
+}
+function showQuiz(){
+ const s=db.quiz,j=s.answers.length-(s.feedback?1:0),q=s.qs[j],exam=s.mode==='Parcial',last=s.answers.at(-1);
+ if(!q){finish();return}
+ $('page').innerHTML='<div class="study">'+title(s.mode,(j+1)+' de '+s.qs.length+' · '+units[q.u][0],'<div class="row"><b id="time"></b>'+btn('Salir y guardar',"go('inicio')",'btn')+'</div>')+
+ '<div class="card stack"><div class="bar"><div style="width:'+100*s.answers.length/s.qs.length+'%"></div></div><h2>'+esc(q.title)+'</h2>'+
+ (s.feedback?'<div class="result '+(last.ok?'':'bad')+'"><b>'+(last.ok?'¡Correcto!':'Revisa tu respuesta')+'</b><p>Tu respuesta fue '+esc(last.input)+'. '+(last.ok?'':'Solución: '+esc(typeof q.res==='number'?fmt(q.res,6):q.res)+'.')+'</p><p>'+esc(q.why)+'</p></div><div>'+btn(s.answers.length===s.qs.length?'Ver resultado':'Siguiente ejercicio','nextQ()')+'</div>':
+ (q.choices?'<div class="stack">'+q.choices.map((c,i)=>btn(esc(c),'answer('+i+')','btn option')).join('')+'</div>':'<form class="stack" onsubmit="event.preventDefault();answer()"><div class="answer"><input class="field" id="ans" autocomplete="off" placeholder="Tu respuesta" aria-label="Respuesta" required maxlength="120"><button class="primary">'+(exam?'Registrar':'Comprobar')+'</button></div><small>Puedes escribir fracciones, expresiones como sqrt(2) o decimales con al menos 3 cifras de precisión. Tolerancia absoluta de 0,00051.</small><div id="issue" class="error" role="alert"></div></form>')+
+ '<div class="between">'+(exam?'<small>El reloj sigue si sales. Nota sobre 5.</small>':btn('Ver pista','hint()','link','spark'))+btn('No lo sé','answer(-1)','btn')+'</div><p id="hint" class="muted">'+(s.hint?esc(q.hint):'')+'</p>')+
+ '<details><summary>Hoja de trabajo</summary>'+padHTML()+'<small>Espacio temporal para este paso. Guarda el dibujo antes de responder si quieres conservarlo.</small><div class="spacer">'+btn('Guardar en cuaderno','saveScratch()','btn','cuaderno')+'</div></details></div></div>';
+ setupPad();clearInterval(clock);
+ if(exam){function tick(){let left=1500-Math.floor((Date.now()-s.begin)/1000);if(left<=0){finish();return}$('time').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}clock=setInterval(tick,1000);tick()}
+}
+function hint(){db.quiz.hint=true;save();$('hint').textContent=db.quiz.qs[db.quiz.answers.length].hint}
+function answer(idx){
+ let s=db.quiz;if(!s||s.feedback)return;if(s.mode==='Parcial'&&Date.now()>=s.begin+1500000){finish();return}
+ let q=s.qs[s.answers.length],input=idx===-1?'Sin respuesta':q.choices?q.choices[idx]:$('ans').value.trim(),ok=false;
+ if(idx!==-1){if(q.choices)ok=input===q.res;else try{let val=parseMath(input,true)(0);if(!Number.isFinite(val))throw 1;ok=Math.abs(val-q.res)<=.00051}catch{$('issue').textContent='Escribe un número o una expresión válida sin variables.';return}}
+ const h={...q,input,ok,hinted:s.hint,time:Date.now()};s.answers.push(h);db.history.push(h);s.feedback=s.mode!=='Parcial';s.hint=false;save();showQuiz();
+}
+function nextQ(){db.quiz.feedback=false;save();showQuiz()}
+function finish(){
+ clearInterval(clock);let s=db.quiz;
+ while(s.answers.length<s.qs.length){let h={...s.qs[s.answers.length],ok:false,input:'Fuera de tiempo',time:Date.now()};s.answers.push(h);db.history.push(h)}
+ let count=s.answers.filter(h=>h.ok).length,r=s.answers.find(h=>!h.ok)?.u??recommend();if(r<0)r=7;
+ if(!db.seen.includes(s.mode))db.seen.push(s.mode);(db.scores??=[]).push({mode:s.mode,count,total:s.qs.length,time:Date.now()});db.quiz=null;save();
+ $('page').innerHTML='<div class="study">'+title('Resultado · '+s.mode,count+' de '+s.qs.length+' correctas')+'<section class="card stack"><h2>Nota de práctica · '+(5*count/s.qs.length).toFixed(2)+' / 5</h2><p>'+(count===s.qs.length?'Para profundizar':'Te recomiendo repasar')+' <b>'+units[r][0]+'</b>.</p><div class="inline">'+btn('Abrir guía',"go('tema"+r+"')")+btn('Mi progreso',"go('progreso')",'btn')+'</div>'+s.answers.map(detail).join('')+'</section></div>';window.scrollTo(0,0)
+}
+function detail(h){return '<details><summary>'+ (h.ok?'Correcto':'Por repasar')+' · '+esc(h.title)+'</summary><p>Tu respuesta fue '+esc(h.input)+'. La respuesta esperada era '+esc(typeof h.res==='number'?fmt(h.res,6):h.res)+'.</p><p>'+esc(h.why)+'</p></details>'}
+function progress(){
+ const arr=db.history,total=arr.length,ok=arr.filter(h=>h.ok).length,errs=pending();
+ $('page').innerHTML=title('Mi progreso','Los resultados se guardan en este navegador.',btn('Copia de seguridad','settings()','btn','download'))+'<div class="tiles">'+[[total,'Intentos'],[total?Math.round(100*ok/total)+' %':'—','Aciertos'],[errs.length,'Errores pendientes']].map(([v,n])=>'<div class="card"><small>'+n+'</small><span class="stat">'+v+'</span></div>').join('')+'</div><div class="grid2 spacer"><section class="card"><h2>Avance por tema</h2><p class="muted spacer">Cada tipo de ejercicio resuelto correctamente suma una marca, incluso si usaste una pista.</p>'+units.map((u,i)=>topic(i)).join('')+'</section><div class="col"><section class="card"><div class="cardtitle"><h2>Cuaderno de errores</h2>'+btn('Repasar','review()','link')+'</div>'+(errs.map(detail).join('')||'<p class="muted">No hay errores pendientes.</p>')+'</section><section class="card"><h2>Últimas sesiones</h2>'+((db.scores||[]).slice(-8).reverse().map(s=>'<div class="between spacer"><span>'+esc(s.mode)+' · '+dateText(s.time)+'</span><strong>'+(5*s.count/s.total).toFixed(2)+' / 5</strong></div>').join('')||'<p class="muted spacer">Completa el diagnóstico o una práctica para ver tu nota.</p>')+'</section></div></div>'
+}
+
+</script>
+<script>let strokes=[],drawing=null;
+function dateText(t){return new Date(t).toLocaleDateString('es-CO',{day:'numeric',month:'short'})}
+function padHTML(){return '<div class="stack spacer"><canvas class="pad" width="1200" height="600" id="pad" aria-label="Hoja para dibujar"></canvas><div class="inline">'+btn('Deshacer','undoStroke()','btn','review')+btn('Limpiar','strokes=[];paint()','btn')+'</div></div>'}
+function paint(){
+ const cv=$('pad'),ctx=cv.getContext('2d');ctx.clearRect(0,0,1200,600);ctx.lineWidth=3.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#352384';
+ for(let line of strokes){ctx.beginPath();ctx.moveTo(...line[0]);for(let [x,y] of line)ctx.lineTo(x,y);ctx.stroke()}
+}
+function undoStroke(){strokes.pop();paint()}
+function setupPad(){
+ let cv=$('pad');strokes=[];drawing=null;
+ const pt=e=>[e.offsetX*cv.width/cv.clientWidth,e.offsetY*cv.height/cv.clientHeight];
+ cv.onpointerdown=e=>{if(drawing!==null)return;drawing=e.pointerId;cv.setPointerCapture(drawing);strokes.push([pt(e)]);paint()};
+ cv.onpointermove=e=>{if(drawing!==e.pointerId)return;strokes.at(-1).push(pt(e));paint()};
+ cv.onlostpointercapture=e=>{if(e.pointerId===drawing)drawing=null}
+}
+function saveScratch(){const s=db.quiz,q=s.qs[s.answers.length-(s.feedback?1:0)];if(!strokes.length){toast('Escribe tu procedimiento en la hoja primero.');return}storeNote(q.u,q.title)}
+function storeNote(u,text,g='',id=Date.now(),oldImg=''){
+ let prev=db.notes,img=strokes.length?$('pad').toDataURL():oldImg;
+ db.notes=[{u,text,g,id,img},...prev.filter(n=>n.id!==id)];
+ if(!save()){db.notes=prev;return false}toast('Nota guardada en el cuaderno');return true
+}
+function newNote(fromG=false,unit=db.last,id=0){
+ let n=db.notes.find(x=>x.id===id),g=fromG?gs.formula:n?.g||'';
+ observePlot?.disconnect();
+ $('page').innerHTML='<div class="study">'+title(n?'Editar nota':'Nueva nota','Cuaderno de cálculo',btn('Cancelar','render()','btn'))+'<section class="card stack"><label>Tema <select id="sel">'+units.map((u,i)=>'<option value="'+i+'">'+u[0]+'</option>').join('')+'</select></label><textarea id="textnote" maxlength="12000" placeholder="Anota la sección del libro, tu duda o tu demostración…" aria-label="Texto de la nota"></textarea>'+(g?'<p class="formula">f(x) = '+esc(g)+'</p>':'')+(n?.img?'<div class="notes"><img src="'+n.img+'" alt="Procedimiento anterior"></div><small>Si haces otro dibujo, reemplazará al anterior.</small>':'')+'<h3>Hoja de trabajo</h3>'+padHTML()+'<div><button class="primary" id="noteSave">Guardar nota</button></div></section></div>';
+ $('sel').value=n?.u??unit;$('textnote').value=n?.text||'';setupPad();window.scrollTo(0,0);
+ $('noteSave').onclick=()=>{let t=$('textnote').value.trim();if(!t&&!strokes.length&&!n?.img&&!g){toast('Añade texto o un dibujo.');return}if(storeNote(+$('sel').value,t,g,n?.id,n?.img))go('cuaderno')}
+}
+function delNote(id){modal('¿Eliminar esta nota?', '<p>Se borrará de este navegador.</p><div class="inline spacer">'+btn('Cancelar',"$('pop').close()",'btn')+btn('Eliminar','db.notes=db.notes.filter(x=>x.id!=='+id+');save();render()')+'</div>')}
+function notebook(){
+ $('page').innerHTML=title('Mi cuaderno','Tus apuntes y procedimientos, organizados por tema.',btn('Nueva nota','newNote()','primary','plus'))+
+ '<div class="card between"><div><h3>Cuaderno de errores</h3><small>'+pending().length+' pendientes de repaso</small></div>'+btn('Revisar errores',"go('progreso')",'btn','review')+'</div><div class="spacer inline"><label>Filtrar por tema <select id="pick"><option value="-1">Todos los temas</option>'+units.map((u,i)=>'<option value="'+i+'">'+u[0]+'</option>').join('')+'</select></label></div><div id="notes" class="grid2 notes spacer"></div>';
+ $('pick').onchange=()=>{let val=+$('pick').value;$('notes').innerHTML=db.notes.filter(n=>val===-1||val===n.u).map(n=>'<article class="card stack"><div class="between"><h3>'+units[n.u][0]+'</h3><small>'+dateText(n.id)+'</small></div><p class="note">'+esc(n.text)+'</p>'+(n.g?btn('Graficar · '+esc(n.g),'preset(db.notes.find(n=>n.id==='+n.id+').g)','link note','chart'):'')+(n.img?'<img alt="Procedimiento manuscrito" src="'+n.img+'">':'')+'<div class="between">'+btn('Editar','newNote(false,0,'+n.id+')','btn','pen')+btn('Eliminar','delNote('+n.id+')','link')+'</div></article>').join('')||'<p class="muted">No hay notas aquí todavía. Guarda tu primer ejercicio o una idea del libro.</p>'};$('pick').onchange();
+}
+function openCloud(){
+ modal('Mi cuenta','<div class="stack"><p>En uliseslab.me tus apuntes y tu progreso se guardan en este navegador.</p><p>Para estudiar con la misma cuenta en varios dispositivos, abre Ulises en AppDeploy e inicia sesión. Ambas versiones mantienen sus datos por separado.</p><a class="primary" href="https://mathesis-8379ds.v2.appdeploy.ai/" target="_blank" rel="noopener noreferrer">Abrir Ulises con mi cuenta ↗</a><small>Para trasladar tu avance, descarga una copia aquí e impórtala desde los ajustes de tu cuenta. Guarda una copia de destino antes de reemplazar sus datos.</small>'+btn('Descargar copia','backup()','btn','download')+'</div>');
+}
+function settings(){
+ modal('Mis datos','<div class="stack"><p>Tu avance y cuaderno están en este navegador. Para cambiar de dispositivo, descarga una copia y ábrela con «Importar copia» en el otro equipo.</p>'+btn('Descargar copia','backup()','primary','download')+btn('Importar copia',"$('upload').click()",'btn')+'<input hidden id="upload" type="file" accept=".json"><small>La copia incluye las sesiones y notas. Guarda una antes de borrar datos del navegador.</small><div id="msg" role="alert"></div></div>');
+ $('upload').onchange=async e=>{
+ try{
+ let file=e.target.files[0];if(!file)return;if(file.size>8000000)throw 1;
+ let v=JSON.parse(await file.text());
+ let unit=x=>Number.isInteger(x)&&x>=0&&x<8;
+ let valid=x=>unit(x.u)&&Number.isInteger(x.k)&&x.k>=0&&x.k<4&&typeof x.title==='string'&&typeof x.why==='string'&&typeof x.hint==='string'&&(!x.choices||Array.isArray(x.choices));
+ if(v.sections && (typeof v.sections!=='object'||Object.keys(v.sections).some(k=>!/^([0-9]|[12][0-9]|3[0-2])$/.test(k)||typeof v.sections[k]?.ok!=='boolean'||!Number.isInteger(v.sections[k].tries))))throw 1;
+ if(v.last8!=null&&(!Number.isInteger(v.last8)||!book[v.last8]))throw 1;
+ if(v.v!==1||!unit(v.last)||!v.read.every(unit)||!v.seen.every(x=>typeof x==='string')||!v.history.every(valid)||!v.notes.every(n=>unit(n.u)&&Number.isSafeInteger(n.id)&&typeof n.text==='string'&&typeof n.g==='string'&&(!n.img||/^data:image\/png;base64,[a-z0-9+/=]+$/i.test(n.img)))||!(v.scores||[]).every(s=>Number.isInteger(s.total)&&s.total>0&&Number.isInteger(s.count)&&Number.isFinite(s.time)))throw 1;
+ let s=v.quiz;if(s&&(typeof s.feedback!=='boolean'||(s.feedback&&!s.answers.length)||!['Repaso','Parcial','Práctica rápida','Práctica','Diagnóstico'].includes(s.mode)||!s.qs.every(valid)||!s.answers.every(valid)||!s.qs.length||s.answers.length>s.qs.length||!Number.isFinite(s.begin)))throw 1;
+ $('msg').innerHTML='<p>La copia contiene '+v.notes.length+' notas y '+v.history.length+' intentos. Reemplazará los datos de este navegador.</p><button class="primary spacer" id="accept">Reemplazar mis datos</button>';
+ $('accept').onclick=()=>{let before=db;db=v;if(save()){render();toast('Copia restaurada')}else{db=before;$('msg').textContent='No hay suficiente espacio para esta copia.'}}
+ }catch{$('msg').textContent='Archivo no válido. Selecciona una copia JSON de Ulises.'}
+ }
+}
+function backup(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Ulises-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+render()
+</script></body></html>
+
